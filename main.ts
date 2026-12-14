@@ -20,6 +20,10 @@ if (words >= 120) throw new Error(`entry has ${words} words, must be under 120`)
 for (const slot of ["[PRODUCT", "[BACKGROUND", "[LIGHTING", "[ANGLE", "[LENS", "[STYLE", "EXAMPLE:"]) {
   if (!entry.includes(slot)) throw new Error(`missing required slot ${slot}`);
 }
+// Negative constraints must survive in both template and example.
+if (entry.split("No hands, text, watermark, props, distortion.").length !== 3) {
+  throw new Error("negative constraints missing from template or example");
+}
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outDir, { recursive: true });
